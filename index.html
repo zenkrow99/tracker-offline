@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; connect-src 'self' https://api.frankfurter.dev; img-src 'self' data:">
+<meta name="robots" content="noindex">
+<title>Tracker offline</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Offline">
+<meta name="theme-color" content="#0f5f49">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0b0d0c);--card:light-dark(#fff,#1b1e1d);--ink:light-dark(#15211c,#eef3f0);--mute:light-dark(#5d6b65,#98a5a0);--line:light-dark(#dfe5e2,#2c312f);--acc:light-dark(#0f7a5d,#5ee9b5);--on:light-dark(#fff,#06261c);--soft:light-dark(#e6efeb,#262b29);--warn:light-dark(#b4461a,#ff9b6b)}
+*{box-sizing:border-box;min-width:0}
+html,body{overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:linear-gradient(#0f5f49,#0c4a39);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 18px}
+h1{margin:0;font-size:26px;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:#cfe6dd;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:14px 14px 0}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 8px}
+.go{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.go button{background:var(--card);border-radius:18px;min-height:76px;padding:12px 14px;text-align:left;font-weight:650;font-size:17px;display:flex;gap:10px;align-items:center}
+.go button:first-child{grid-column:1/-1;background:var(--acc);color:var(--on)}
+.go span{font-size:24px}
+.m{color:var(--mute);font-size:14px;margin:0 0 10px}
+.btn{display:block;width:100%;min-height:48px;border-radius:14px;background:var(--acc);color:var(--on);font-weight:650;margin-top:10px}
+.btn.g{background:var(--soft);color:var(--ink)}.btn:disabled{opacity:.45}
+.row{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:9px 0}
+.row:first-of-type{border-top:0}
+.row>div,.pick>span:first-child{flex:1}.row b,.pick b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row small,.pick small{color:var(--mute);font-size:13px}
+.x{min-width:44px;min-height:44px;color:var(--mute);font-size:17px}
+.day{font-size:13px;font-weight:650;color:var(--mute);margin:12px 0 2px}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:92dvh;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.sh{padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.st{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.st h2{margin:0;font-size:21px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input,select{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.amt{display:grid;grid-template-columns:1fr 104px;gap:10px}.amt input{font-size:26px;font-weight:650;min-height:58px}.amt select{min-height:58px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ch button{min-height:44px;padding:0 14px;border-radius:999px;background:var(--soft)}
+.ch button[aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:650}
+.pick{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;text-align:left;border-top:1px solid var(--line);padding:6px 2px}
+#t{position:fixed;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:612px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 8px 6px 16px;display:flex;align-items:center;justify-content:space-between;min-height:52px;z-index:9}
+#t[hidden]{display:none}#t button{font-weight:650;min-height:44px;padding:0 12px}
+ol{margin:0;padding-left:20px}li{margin:6px 0}
+.w{color:var(--warn)}
+</style>
+</head>
+<body>
+<header><h1>Tracker offline</h1><p id="sub"></p></header>
+<main id="main"></main>
+<dialog id="dlg"><div class="sh" id="sh"></div></dialog>
+<div id="t" role="status" hidden><span></span><button type="button">Rückgängig</button></div>
+<script>
+'use strict';
+/* Small offline companion of a tracking app. It holds no data itself: lists (foods, drinks, counters, categories, trips) come from
+   the backup file of the app and stay in this browser; entries leave it only through the export file. */
+const $=q=>document.querySelector(q),A=q=>[...document.querySelectorAll(q)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),H=36e5;
+const dayKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),hm=d=>pad(d.getHours())+':'+pad(d.getMinutes()),atKey=d=>dayKey(d)+'T'+hm(d);
+const parseAt=s=>{const[a,b='00:00']=s.split('T'),[y,m,d]=a.split('-').map(Number),[h,i]=b.split(':').map(Number);return new Date(y,m-1,d,h||0,i||0)};
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const num=v=>{const n=Number(String(v??'').trim().replace(/\s/g,'').replace(',','.'));return String(v??'').trim()&&Number.isFinite(n)?n:NaN};
+const nf=(n,d=1)=>(Number(n)||0).toLocaleString('de-DE',{maximumFractionDigits:d}),eur=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('trk_'+k))??d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem('trk_'+k,JSON.stringify(v));return true}catch(e){alert('Speichern hat nicht geklappt. Bitte exportiere deine Einträge jetzt.');return false}};
+/* E: [{g group, col, id, data}] · L: lists · R: 1 EUR = R[cur] · X: ids of the last export */
+let E=load('entries',[]),L=load('lists',null),R=load('rates',{}),X=load('exported',null);
+const CUR=['EUR','THB','MYR','SGD','IDR','VND','PHP','JPY','USD','GBP','CHF'];
+const NK=['kcal','p','c','f','sugar','fs','fiber','water'];
+const MEALS=[['f','Frühstück'],['m','Mittag'],['a','Abend'],['s','Snacks & Getränke']];
+const mealAt=d=>{const h=d.getHours();return h>=4&&h<11?'f':h>=11&&h<15?'m':h>=17&&h<23?'a':'s'};
+
+/* ---------- entries ---------- */
+function put(docs,text){
+  const g=nid(),old=E;E=[...E,...docs.map(([col,data,id])=>({g,col,id:id||nid(),data}))];
+  if(!store('entries',E)){E=old;return}
+  if($('#dlg').open)$('#dlg').close();draw();toast(text,()=>{E=E.filter(e=>e.g!==g);store('entries',E);draw()});
+}
+let tt;function toast(text,undo){const t=$('#t');t.hidden=false;t.querySelector('span').textContent=text;const b=t.querySelector('button');b.hidden=!undo;b.onclick=()=>{t.hidden=true;undo()};clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},5000)}
+const foodDay=d=>dayKey(new Date(+d-4*H));
+/* a food entry; with caffeine it also writes the linked caffeine entry, like the app does */
+function mealDocs(f,amount,d,meal,extra,drink){
+  const id=nid(),cid='m-'+id,q=amount/100,mg=drink&&amount===Number(drink.ml||amount)?Number(drink.mg):Math.round((Number(f.caffeine)||0)*q);
+  const m={ts:+d,at:atKey(d),day:foodDay(d),meal,foodId:f.id,name:f.name,brand:f.brand||'',icon:f.icon||'',amount,unit:f.unit==='ml'?'ml':'g',...Object.fromEntries(NK.map(k=>[k,Math.round((Number(f[k])||0)*q*10)/10])),fluid:!!f.fluid,open:false,source:'offline',...extra};
+  if(!(mg>0))return[['meals',m,id]];
+  const dr=drink||L.drinks.find(x=>x.foodId===f.id);m.caffeineId=cid;
+  return[['meals',m,id],['caffeine',{ts:+d,at:atKey(d),day:dayKey(d),mg,drink:dr?.name||f.name,drinkId:dr?.id||'',note:'',source:'essen',mealId:id},cid]];
+}
+
+/* ---------- sheets ---------- */
+function sheet(title,html,fn){$('#sh').innerHTML=`<div class="st"><h2>${esc(title)}</h2><button type="button" class="x" id="cl" aria-label="Schließen">✕</button></div>${html}`;$('#cl').onclick=()=>$('#dlg').close();if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;fn?.()}
+const when=()=>`<label for="at">Wann</label><input id="at" type="datetime-local" value="${atKey(new Date())}">`;
+const atVal=()=>{const v=$('#at').value;return v?parseAt(v.slice(0,16)):new Date()};
+const press=(q,b)=>A(q).forEach(x=>x.setAttribute('aria-pressed',x===b));
+const tripAt=k=>L.trips.filter(t=>t.start<=k&&k<=t.end).sort((a,b)=>b.start.localeCompare(a.start))[0];
+
+function sExpense(){
+  let cat='';const last=load('cur','EUR');
+  sheet('Ausgabe',`<form id="f"><div class="amt"><input id="am" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Betrag"><select id="cu" aria-label="Währung">${CUR.map(c=>`<option${c===last?' selected':''}>${c}</option>`).join('')}</select></div>
+   <div id="rb"><label for="ra">Kurs: 1 € sind</label><div class="g2"><input id="ra" inputmode="decimal" autocomplete="off"><button type="button" class="btn g" id="rg" style="margin:0">Kurs holen</button></div></div><p class="m" id="eu" style="margin:8px 0 0"></p>
+   <label for="no">Beschreibung</label><input id="no" autocomplete="off">
+   <label>Kategorie</label><div class="ch">${L.cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</div>
+   ${when()}<label for="tr">Reise</label><select id="tr"><option value="">Keine Reise</option>${L.trips.map(t=>`<option value="${esc(t.id)}">${esc(t.name)} ${esc(t.start.slice(0,4))}</option>`).join('')}</select>
+   <button class="btn">Eintragen</button></form>`,()=>{
+    const cu=$('#cu'),ra=$('#ra');let own=false;
+    const val=()=>{const a=num($('#am').value),r=cu.value==='EUR'?1:num(ra.value);return a>0&&r>0?Math.round(a/r*100)/100:NaN};
+    const paint=()=>{$('#rb').hidden=cu.value==='EUR';$('#eu').textContent=cu.value==='EUR'?'':val()>0?'Das sind '+eur(val())+'.':'Betrag und Kurs eintragen.'};
+    const setCur=()=>{ra.value=R[cu.value]?String(R[cu.value]).replace('.',','):'';paint()};
+    const trip=()=>{if(!own)$('#tr').value=tripAt(dayKey(atVal()))?.id||''};
+    cu.onchange=setCur;$('#am').oninput=paint;ra.oninput=paint;$('#at').onchange=trip;$('#tr').onchange=()=>{own=true};setCur();trip();
+    $('#rg').onclick=async()=>{const c=cu.value,b=$('#rg');b.disabled=true;b.textContent='Holt …';try{const r=await fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols='+c,{signal:AbortSignal.timeout(8000)}),j=await r.json();if(!(j.rates?.[c]>0))throw 0;R={...R,[c]:j.rates[c]};store('rates',R);if(cu.value===c)setCur()}catch(e){$('#eu').textContent='Kein Kurs bekommen (kein Netz oder Währung unbekannt). Trag ihn von Hand ein.'}b.disabled=false;b.textContent='Kurs holen'};
+    A('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;press('[data-c]',b)});
+    $('#f').onsubmit=e=>{e.preventDefault();const v=val();if(!(v>0)){$('#eu').textContent='Trag zuerst Betrag und Kurs ein.';$('#am').focus();return}if(!cat){$('#eu').textContent='Wähl noch eine Kategorie.';$('#eu').scrollIntoView({block:'center'});return}
+      const d=atVal(),c=cu.value,x={ts:+d,at:atKey(d),day:dayKey(d),amount:v,type:'expense',cat,note:$('#no').value.trim(),...(L.person?{person:L.person}:{}),oneOff:false,trip:$('#tr').value,source:'offline'};
+      if(c!=='EUR'){x.orig={amount:num($('#am').value),cur:c};R={...R,[c]:num(ra.value)};store('rates',R)}
+      store('cur',c);put([['expenses',x]],eur(v)+' · '+cat)};
+    $('#am').focus()});
+}
+function sFood(q=''){
+  sheet('Essen',`<input id="q" type="search" placeholder="Suchen" aria-label="Lebensmittel suchen" autocomplete="off" value="${esc(q)}"><div id="li" style="margin-top:8px"></div><button type="button" class="btn g" id="ot">Etwas anderes notieren</button>`,()=>{
+    const list=()=>{const s=$('#q').value.trim().toLowerCase(),hit=x=>!s||(x.name+' '+(x.brand||'')).toLowerCase().includes(s);
+      $('#li').innerHTML=[...L.combos.filter(hit).map(c=>`<button type="button" class="pick" data-co="${esc(c.id)}"><span><b>${esc(c.icon||'🍳')} ${esc(c.name)}</b><small>gespeicherte Mahlzeit</small></span><span>›</span></button>`),...L.foods.filter(hit).map(f=>`<button type="button" class="pick" data-fo="${esc(f.id)}"><span><b>${esc(f.icon||'🍽️')} ${esc(f.name)}</b><small>${f.brand?esc(f.brand)+' · ':''}${nf(f.kcal,0)} kcal / 100 ${f.unit==='ml'?'ml':'g'}</small></span><span>›</span></button>`)].join('')||'<p class="m">Nichts gefunden. Notiere es unten, die Werte kommen später dazu.</p>';
+      A('[data-fo]').forEach(b=>b.onclick=()=>sAmount(L.foods.find(f=>f.id===b.dataset.fo)));A('[data-co]').forEach(b=>b.onclick=()=>sCombo(L.combos.find(c=>c.id===b.dataset.co)))};
+    $('#q').oninput=list;list();$('#ot').onclick=()=>sOther($('#q').value.trim())});
+}
+const mealSel=()=>`<label for="me">Mahlzeit</label><select id="me">${MEALS.map(([k,n])=>`<option value="${k}"${k===mealAt(new Date())?' selected':''}>${n}</option>`).join('')}</select>`;
+function sAmount(f){
+  const ps=(f.portions||[]).filter(p=>p.g>0),u=f.unit==='ml'?'ml':'g',a0=ps[0]?.g||f.pack||100;
+  sheet(f.name,`<form id="f"><label for="am">Menge in ${u}</label><input id="am" inputmode="decimal" autocomplete="off" value="${String(a0).replace('.',',')}">${ps.length?`<div class="ch">${ps.map(p=>`<button type="button" data-g="${p.g}">${esc(p.n)} ${nf(p.g)} ${u}</button>`).join('')}<button type="button" data-x="1">+ noch eins</button></div>`:''}<p class="m" id="kc" style="margin:10px 0 0"></p>${mealSel()}${when()}<button class="btn">Eintragen</button></form>`,()=>{
+    let g=a0;const paint=()=>{const a=num($('#am').value);$('#kc').textContent=a>0?nf(f.kcal*a/100,0)+' kcal · '+nf(f.p*a/100)+' g Protein':''};
+    const set=a=>{$('#am').value=String(Math.round(a*10)/10).replace('.',',');paint()};
+    if(f.fluid)$('#me').value='s';$('#am').oninput=paint;paint();A('[data-g]').forEach(b=>b.onclick=()=>{g=Number(b.dataset.g);set(g)});if($('[data-x]'))$('[data-x]').onclick=()=>set((num($('#am').value)||0)+g);
+    $('#f').onsubmit=e=>{e.preventDefault();const a=num($('#am').value);if(!(a>0)){$('#am').focus();return}put(mealDocs(f,a,atVal(),$('#me').value),f.name+' · '+nf(a)+' '+u)}});
+}
+function sCombo(c){
+  const its=(c.items||[]).map(i=>({f:L.foods.find(f=>f.id===i.foodId)||L.hidden.find(f=>f.id===i.foodId),a:Number(i.amount)})).filter(x=>x.f&&x.a>0);
+  sheet(c.name,`<form id="f">${its.map(x=>`<div class="row"><div><b>${esc(x.f.name)}</b></div><small>${nf(x.a)} ${x.f.unit==='ml'?'ml':'g'}</small></div>`).join('')}${mealSel()}${when()}<button class="btn"${its.length?'':' disabled'}>Eintragen</button></form>`,()=>{
+    $('#f').onsubmit=e=>{e.preventDefault();const d=atVal(),m=$('#me').value;put(its.flatMap(x=>mealDocs(x.f,x.a,d,m,{comboId:c.id,combo:c.name})),c.name)}});
+}
+function sOther(name){
+  sheet('Etwas anderes',`<form id="f"><p class="m">Steht nachher als offen in der App, die Werte ergänzt du dort.</p><label for="na">Was war es?</label><input id="na" value="${esc(name)}" autocomplete="off"><label for="nt">Menge und Details</label><input id="nt" autocomplete="off" placeholder="große Portion, mit Reis">${mealSel()}${when()}<button class="btn">Notieren</button></form>`,()=>{
+    $('#f').onsubmit=e=>{e.preventDefault();const n=$('#na').value.trim();if(!n){$('#na').focus();return}const d=atVal();put([['meals',{ts:+d,at:atKey(d),day:foodDay(d),meal:$('#me').value,foodId:'',name:n,brand:'',icon:'',amount:0,unit:'g',...Object.fromEntries(NK.map(k=>[k,0])),fluid:false,open:true,note:$('#nt').value.trim(),source:'offline'}]],n+' notiert')}});
+}
+function sWater(){
+  sheet('Wasser',`<form id="f"><div class="ch">${[250,330,500,750,1000,1500].map(m=>`<button type="button" data-ml="${m}">${m} ml</button>`).join('')}</div><label for="am">Eigene Menge in ml</label><input id="am" inputmode="numeric" autocomplete="off">${when()}<button class="btn">Eintragen</button></form>`,()=>{
+    const go=ml=>{const d=atVal();put([['water',{ts:+d,at:atKey(d),day:foodDay(d),ml}]],nf(ml,0)+' ml Wasser')};
+    A('[data-ml]').forEach(b=>b.onclick=()=>go(Number(b.dataset.ml)));
+    $('#f').onsubmit=e=>{e.preventDefault();const m=Math.round(num($('#am').value));if(m>0&&m<=5000)go(m);else $('#am').focus()}});
+}
+function sCaf(){
+  sheet('Koffein',`<form id="f">${when()}<label>Getränk antippen</label>${L.drinks.map(d=>`<button type="button" class="pick" data-d="${esc(d.id)}"><span><b>${esc(d.name)}</b><small>${nf(d.mg,0)} mg${d.ml?' · '+nf(d.ml,0)+' ml':''}</small></span><span>+</span></button>`).join('')}<div class="g2"><div><label for="na">Anderes</label><input id="na" autocomplete="off"></div><div><label for="mg">mg</label><input id="mg" inputmode="numeric" autocomplete="off"></div></div><button class="btn">Anderes eintragen</button></form>`,()=>{
+    const plain=(name,mg,id)=>{const d=atVal();put([['caffeine',{ts:+d,at:atKey(d),day:dayKey(d),mg,drink:name,drinkId:id,note:'',source:'offline'}]],name+' · '+nf(mg,0)+' mg')};
+    A('[data-d]').forEach(b=>b.onclick=()=>{const x=L.drinks.find(i=>i.id===b.dataset.d),f=x.foodId&&[...L.foods,...L.hidden].find(i=>i.id===x.foodId);if(f)put(mealDocs(f,Number(x.ml)||f.pack||250,atVal(),'s',{},x),x.name+' · '+nf(x.mg,0)+' mg');else plain(x.name,Number(x.mg),x.id)});
+    $('#f').onsubmit=e=>{e.preventDefault();const mg=Math.round(num($('#mg').value));if(!(mg>0)){$('#mg').focus();return}plain($('#na').value.trim()||'Andere',mg,'')}});
+}
+function sCount(){
+  sheet('Zähler',L.counters.map(c=>`<button type="button" class="pick" data-z="${esc(c.id)}"><span><b>${esc(c.icon||'🔢')} ${esc(c.name)}</b></span><span>›</span></button>`).join('')||'<p class="m">Keine Zähler im Backup.</p>',()=>{
+    A('[data-z]').forEach(b=>b.onclick=()=>{const c=L.counters.find(x=>x.id===b.dataset.z);sheet(c.name,`<form id="f">${when()}<label for="no">Notiz</label><input id="no" autocomplete="off"><button class="btn">Eintragen</button></form>`,()=>{
+      $('#f').onsubmit=e=>{e.preventDefault();const d=atVal();put([['counterEvents',{counterId:c.id,counter:c.name,ts:+d,at:atKey(d),day:dayKey(d),note:$('#no').value.trim(),source:'offline'}]],c.name+' eingetragen')}})})});
+}
+
+/* ---------- lists from the app backup ---------- */
+async function readLists(file){
+  let j;try{j=JSON.parse(await file.text())}catch(e){}
+  if(!j||!j.exported||j.source==='offline'||!Array.isArray(j.counters)||!Array.isArray(j.foods)){alert('Das ist kein Backup aus der App. Exportiere dort unter Mehr → Export „JSON (alles)“.');return}
+  const arr=k=>Array.isArray(j[k])?j[k].filter(x=>x&&typeof x.id==='string'):[],cnt={},use={},ex=arr('expenses').filter(e=>(e.type||'expense')==='expense');
+  for(const e of ex)if(e.cat)cnt[e.cat]=(cnt[e.cat]||0)+1;for(const m of arr('meals'))if(m.foodId)use[m.foodId]=(use[m.foodId]||0)+1;
+  const slim=f=>({id:f.id,name:f.name,brand:f.brand,icon:f.icon,unit:f.unit,pack:f.pack,fluid:f.fluid,caffeine:f.caffeine,portions:f.portions,...Object.fromEntries(NK.map(k=>[k,f[k]]))});
+  const foods=arr('foods').sort((a,b)=>(use[b.id]||0)-(use[a.id]||0)||a.name.localeCompare(b.name));
+  const n={at:String(j.exported),foods:foods.filter(f=>!f.hidden).map(slim),hidden:foods.filter(f=>f.hidden).map(slim),combos:arr('combos').map(c=>({id:c.id,name:c.name,icon:c.icon,items:c.items})),
+    drinks:arr('drinks').sort((a,b)=>!!a.hidden-!!b.hidden||(a.order||0)-(b.order||0)).map(({id,name,mg,ml,foodId})=>({id,name,mg,ml,foodId})),counters:arr('counters').filter(c=>!c.archived).sort((a,b)=>a.name.localeCompare(b.name)).map(({id,name,icon})=>({id,name,icon})),
+    cats:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]),trips:arr('trips').filter(t=>t.start&&t.end).sort((a,b)=>b.start.localeCompare(a.start)).map(({id,name,start,end})=>({id,name,start,end})),person:ex.sort((a,b)=>b.ts-a.ts)[0]?.person||''};
+  if(store('lists',n)){L=n;draw();toast('Listen geladen.')}
+}
+
+/* ---------- export ---------- */
+function exportText(){
+  const o={exported:atKey(new Date()),source:'offline',counters:[]};
+  for(const c of ['expenses','meals','caffeine','water','counterEvents'])o[c]=E.filter(e=>e.col===c).map(e=>({id:e.id,...e.data}));
+  return JSON.stringify(o,null,1);
+}
+async function doExport(){
+  const ids=E.map(e=>e.id),name='offline-'+atKey(new Date()).replace(/[T:]/g,'-')+'.json',file=new File([exportText()],name,{type:'application/json'});
+  const done=()=>{X={at:atKey(new Date()),ids};store('exported',X);draw()};
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});done();return}catch(e){if(e?.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);done();
+}
+
+/* ---------- page ---------- */
+const DAY=['So','Mo','Di','Mi','Do','Fr','Sa'],dl=k=>{const d=parseAt(k);return DAY[d.getDay()]+', '+d.getDate()+'.'+(d.getMonth()+1)+'.'};
+function lineOf(e){const d=e.data;
+  if(e.col==='expenses')return['💶',d.note||d.cat,(d.note?d.cat+' · ':'')+(d.orig?nf(d.orig.amount,2)+' '+d.orig.cur+' · ':'')+eur(d.amount)];
+  if(e.col==='meals')return[d.icon||'🍽️',d.name,d.open?'offen'+(d.note?': '+d.note:''):nf(d.amount)+' '+d.unit+' · '+nf(d.kcal,0)+' kcal'];
+  if(e.col==='water')return['💧','Wasser',nf(d.ml,0)+' ml'];
+  if(e.col==='caffeine')return['☕',d.drink,nf(d.mg,0)+' mg'];
+  return['🔢',d.counter,d.note]}
+const groups=()=>{const m=new Map();for(const e of E){if(!m.has(e.g))m.set(e.g,[]);m.get(e.g).push(e)}return[...m.values()]};
+function draw(){
+  const gs=groups(),n=gs.length,out=X&&new Set(X.ids),sent=out?gs.filter(g=>g.every(e=>out.has(e.id))).length:0;
+  $('#sub').textContent=!L?'Einmal einrichten, dann geht alles ohne Netz.':n?n+(n===1?' Eintrag':' Einträge')+' auf diesem Handy':'Alles leer, bereit zum Eintragen.';
+  const lists=`<div class="card"><h2>${L?'Listen aus der App':'Einrichten'}</h2>${L?`<p class="m">Stand ${esc(dl(L.at.slice(0,10)))} ${esc(L.at.slice(11,16))}: ${L.foods.length} Lebensmittel, ${L.drinks.length} Getränke, ${L.counters.length} Zähler, ${L.trips.length} Reisen.</p>`:`<ol class="m"><li>In Safari auf Teilen tippen, dann „Zum Home-Bildschirm“, und die Seite von dort öffnen.</li><li>In der App unter Mehr → Export „JSON (alles)“ speichern.</li><li>Die Datei hier auswählen. Sie bleibt auf deinem Handy.</li></ol>`}<button type="button" class="btn${L?' g':''}" id="ls">${L?'Neueres Backup laden':'Backup auswählen'}</button><input type="file" id="lf" accept=".json,application/json" hidden></div>`;
+  let day='';const rows=gs.slice().sort((a,b)=>b[0].data.ts-a[0].data.ts).map(g=>{const m=g.filter(e=>!e.data.mealId),h=m[0]||g[0],d=h.data,[ic,t,s]=lineOf(h),c=d.combo,k=dayKey(new Date(d.ts)),hd=k!==day?`<div class="day">${dl(k)}</div>`:'';day=k;
+    return hd+`<div class="row"><span>${esc(ic)}</span><div><b>${esc(c||t)}</b><small>${hm(new Date(d.ts))} · ${esc(c?nf(m.reduce((x,e)=>x+(e.data.kcal||0),0),0)+' kcal':s)}${out&&g.every(e=>out.has(e.id))?' · exportiert':''}</small></div><button type="button" class="x" data-del="${esc(h.g)}" aria-label="Löschen">✕</button></div>`}).join('');
+  $('#main').innerHTML=(L?`<div class="go"><button type="button" data-s="x"><span>💶</span>Ausgabe</button><button type="button" data-s="f"><span>🍽️</span>Essen</button><button type="button" data-s="w"><span>💧</span>Wasser</button><button type="button" data-s="k"><span>☕</span>Koffein</button><button type="button" data-s="z"><span>🔢</span>Zähler</button></div>`:lists)
+   +(n?`<div class="card"><h2>Einträge</h2>${rows}<button type="button" class="btn" id="ex">Für die App exportieren</button><p class="m" style="margin:10px 0 0">Datei sichern, dann in der App unter Mehr → Import auswählen.</p>${sent?`<button type="button" class="btn g" id="cl2">${sent} exportierte hier löschen</button>`:''}</div>`:'')+(L?lists:'');
+  $('#ls').onclick=()=>$('#lf').click();$('#lf').onchange=e=>{const f=e.target.files[0];if(f)readLists(f)};
+  A('[data-s]').forEach(b=>b.onclick=()=>({x:sExpense,f:()=>sFood(),w:sWater,k:sCaf,z:sCount})[b.dataset.s]());
+  A('[data-del]').forEach(b=>b.onclick=()=>{const gone=E.filter(e=>e.g===b.dataset.del);E=E.filter(e=>e.g!==b.dataset.del);store('entries',E);draw();toast('Gelöscht.',()=>{E=[...E,...gone];store('entries',E);draw()})});
+  if(n)$('#ex').onclick=doExport;
+  if($('#cl2'))$('#cl2').onclick=e=>{const b=e.currentTarget;if(!b.dataset.a){b.dataset.a=1;b.textContent='Schon in der App eingelesen? Dann nochmal tippen.';b.classList.add('w');return}
+    const s=new Set(X.ids),g=new Set(gs.filter(x=>x.every(e=>s.has(e.id))).map(x=>x[0].g));E=E.filter(e=>!g.has(e.g));X=null;store('entries',E);store('exported',null);draw()};
+}
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+/* two open copies must not overwrite each other */
+addEventListener('storage',()=>{E=load('entries',[]);L=load('lists',null);X=load('exported',null);R=load('rates',{});draw()});
+draw();navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

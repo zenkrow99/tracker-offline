@@ -1,0 +1,11 @@
+/* everything comes from the cache first, so the page starts without a connection; a new version is fetched in the background */
+const C='tracker-offline-1',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('tracker-offline-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+  const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
+  e.respondWith(caches.open(C).then(async c=>{
+    const key=e.request.mode==='navigate'?'./':e.request,hit=await c.match(key,{ignoreSearch:true});
+    const net=fetch(e.request).then(r=>{if(r.ok)c.put(key,r.clone());return r});
+    if(hit){e.waitUntil(net.catch(()=>{}));return hit}return net}));
+});
