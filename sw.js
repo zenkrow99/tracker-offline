@@ -1,5 +1,5 @@
 /* everything comes from the cache first, so the page starts without a connection; a new version is fetched in the background */
-const C='tracker-offline-1',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-512.png'];
+const C='tracker-offline-2',F=['./','index.html','manifest.webmanifest','archivo.woff2','inter.woff2','icon-180.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('tracker-offline-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

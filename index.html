@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; connect-src 'self' https://api.frankfurter.dev; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://api.frankfurter.dev; img-src 'self' data:">
 <meta name="robots" content="noindex">
 <title>Tracker offline</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,15 +13,18 @@
 <meta name="apple-mobile-web-app-title" content="Offline">
 <meta name="theme-color" content="#0f5f49">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0b0d0c);--card:light-dark(#fff,#1b1e1d);--ink:light-dark(#15211c,#eef3f0);--mute:light-dark(#5d6b65,#98a5a0);--line:light-dark(#dfe5e2,#2c312f);--acc:light-dark(#0f7a5d,#5ee9b5);--on:light-dark(#fff,#06261c);--soft:light-dark(#e6efeb,#262b29);--warn:light-dark(#b4461a,#ff9b6b)}
+@font-face{font-family:Archivo;src:url(archivo.woff2) format('woff2');font-weight:500 800;font-display:swap}
+@font-face{font-family:Inter;src:url(inter.woff2) format('woff2');font-weight:400 600;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f5,#0b0c0d);--card:light-dark(#fff,#1b1d1f);--ink:light-dark(#111416,#f2f3f4);--mute:light-dark(#687077,#8b9096);--line:light-dark(#e2e5e8,#2a2d30);--acc:light-dark(#0b7d5a,#66f0ba);--on:light-dark(#fff,#04201d);--soft:light-dark(#eef0f2,#26292c);--warn:light-dark(#b4461a,#ff9b6b);--band:#11614b;--ewa:light-dark(#14789d,#59c7f0);--wbg:light-dark(#dcf1fa,#183240);--ecf:light-dark(#a05f22,#d79a5c)}
 *{box-sizing:border-box;min-width:0}
 html,body{overscroll-behavior:none}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 button,input,select{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-header{background:linear-gradient(#0f5f49,#0c4a39);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 18px}
-h1{margin:0;font-size:26px;letter-spacing:-.01em}
+h1,h2{font-family:Archivo,Inter,sans-serif;line-height:1.1}
+header{background:linear-gradient(var(--band),var(--band) 40%,var(--bg));background:linear-gradient(var(--band),color-mix(in srgb,var(--band) 80%,#000));color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 18px}
+h1{margin:0;font-size:30px;font-weight:800}
 header p{margin:4px 0 0;color:#cfe6dd;font-size:14px}
 main{max-width:640px;margin:0 auto;padding:14px 14px 0}
 .card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px}
@@ -54,6 +57,25 @@ input,select{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(-
 #t[hidden]{display:none}#t button{font-weight:650;min-height:44px;padding:0 12px}
 ol{margin:0;padding-left:20px}li{margin:6px 0}
 .w{color:var(--warn)}
+.sh.in{background:linear-gradient(var(--band),var(--bg) 330px)}.sh.in .st,.sh.in .st select{color:#eefaf5}
+.st select{width:auto;border:0;background:none;font:700 21px Archivo,sans-serif;padding:0;min-height:44px}.st .x{width:44px;height:44px;border-radius:50%;background:rgba(128,140,136,.22);color:inherit}
+.se{border:1.5px solid light-dark(#0e8f67,#3f9c7c);border-radius:14px;min-height:52px}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}.dd select{font-weight:600}
+.r{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:62px}.r .n{flex:1;display:flex;align-items:center;gap:10px;text-align:left;min-height:62px}
+.ic{width:36px;height:36px;border-radius:50%;background:light-dark(#e4e8ea,#292d30);display:grid;place-items:center;font-size:18px;flex:none}
+.r .nm{flex:1}.r b{display:block;font-weight:600;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r i{display:block;font-style:normal;font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r em{font-style:normal;font-size:14px;font-weight:500;flex:none}
+.pl{width:44px;height:44px;display:grid;place-items:center;flex:none;margin-right:-6px}.pl span{width:32px;height:32px;border-radius:50%;border:2px solid var(--acc);color:var(--acc);display:grid;place-items:center}.pl.on span{background:var(--acc);color:var(--on)}.pl svg{width:18px;height:18px}
+.h{font-size:14px;font-weight:600;color:var(--mute);margin:16px 0 4px}
+.ft{position:sticky;bottom:0;margin:0 -16px calc(-20px - env(safe-area-inset-bottom));padding:22px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 22px)}.ft .btn{margin:0}
+.mo{--mb:light-dark(#f2f2f7,#1c1c1e);--mc:light-dark(#fff,#2c2c2e);--ml:light-dark(#d1d1d6,#38383a);--ma:light-dark(#08786d,#64d8cb);background:var(--mb);min-height:92dvh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif}
+.tp{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;margin:-16px -16px 0;padding:16px 16px 10px;background:var(--mb)}.pi{min-height:44px;padding:0 18px;border-radius:999px;background:var(--mc);border:1px solid var(--ml);color:var(--ma);font-weight:600;font-size:16px}
+.big{position:relative;display:flex;justify-content:center;align-items:baseline;font-weight:700;font-size:52px;margin:20px 0 10px;line-height:1.2}.big input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0}.big:has(input:focus) #an::after{content:'';display:inline-block;width:2.5px;height:.8em;background:var(--ma);margin-left:3px}.big small{font-size:.55em;margin-left:8px}
+.mo #eu{text-align:center;min-height:20px}.li{border:0;border-bottom:1px solid var(--ml);border-radius:0;background:none;padding:16px 2px;font-size:17px;margin:8px 0 14px}
+.mr{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}.mr input,.mr select{width:auto;max-width:100%;border-radius:999px;background:var(--mc);border-color:var(--ml);min-height:44px;padding:6px 14px}#rb{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;margin-bottom:6px}#rb[hidden]{display:none}#rb input{width:104px;text-align:center}
+.mo h3{font-size:17px;font-weight:400;margin:22px 0 12px}.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px}.cg button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:500;overflow-wrap:anywhere}.cg .o{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:26px}.cg svg{width:26px;height:26px}.cg [aria-pressed=true] .o{box-shadow:0 0 0 4px var(--ink)}
+.wg{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:60px;gap:8px;margin-top:10px}.wg button{border-radius:14px;background:var(--wbg);color:var(--ewa);font:700 19px/1.1 Archivo,sans-serif}.wg span{display:block;font:400 12px Inter,sans-serif}
+.kt{font:700 17px Archivo,sans-serif;margin:18px 0 2px;color:color-mix(in srgb,var(--c) 75%,var(--ink))}
+.zr{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin-top:4px;padding:4px 12px;border-radius:12px;background:var(--card);text-align:left;font-weight:600;border-left:4px solid var(--c)}.zr span{font-size:20px}
 </style>
 </head>
 <body>
@@ -84,9 +106,8 @@ const mealAt=d=>{const h=d.getHours();return h>=4&&h<11?'f':h>=11&&h<15?'m':h>=1
 
 /* ---------- entries ---------- */
 function put(docs,text){
-  const g=nid(),old=E;E=[...E,...docs.map(([col,data,id])=>({g,col,id:id||nid(),data}))];
-  if(!store('entries',E)){E=old;return}
-  if($('#dlg').open)$('#dlg').close();draw();toast(text,()=>{E=E.filter(e=>e.g!==g);store('entries',E);draw()});
+  const g=add(docs);if(!g)return;
+  if($('#dlg').open)$('#dlg').close();toast(text,()=>drop(g));
 }
 let tt;function toast(text,undo){const t=$('#t');t.hidden=false;t.querySelector('span').textContent=text;const b=t.querySelector('button');b.hidden=!undo;b.onclick=()=>{t.hidden=true;undo()};clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},5000)}
 const foodDay=d=>dayKey(new Date(+d-4*H));
@@ -100,87 +121,117 @@ function mealDocs(f,amount,d,meal,extra,drink){
 }
 
 /* ---------- sheets ---------- */
-function sheet(title,html,fn){$('#sh').innerHTML=`<div class="st"><h2>${esc(title)}</h2><button type="button" class="x" id="cl" aria-label="Schließen">✕</button></div>${html}`;$('#cl').onclick=()=>$('#dlg').close();if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;fn?.()}
+const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function add(docs){const g=nid(),old=E;E=[...E,...docs.map(([col,data,id])=>({g,col,id:id||nid(),data}))];if(!store('entries',E)){E=old;return null}draw();return g}
+function drop(g){E=E.filter(e=>e.g!==g);store('entries',E);draw()}
+function sheet(title,html,fn,cls=''){$('#sh').className='sh '+cls;$('#sh').innerHTML=cls==='mo'?html:`<div class="st"><h2>${esc(title)}</h2><button type="button" class="x" id="cl" aria-label="Schließen">✕</button></div>${html}`;if($('#cl'))$('#cl').onclick=()=>$('#dlg').close();if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;fn?.()}
 const when=()=>`<label for="at">Wann</label><input id="at" type="datetime-local" value="${atKey(new Date())}">`;
 const atVal=()=>{const v=$('#at').value;return v?parseAt(v.slice(0,16)):new Date()};
 const press=(q,b)=>A(q).forEach(x=>x.setAttribute('aria-pressed',x===b));
 const tripAt=k=>L.trips.filter(t=>t.start<=k&&k<=t.end).sort((a,b)=>b.start.localeCompare(a.start))[0];
 
+const NOCENT=['VND','IDR','JPY'];
 function sExpense(){
-  let cat='';const last=load('cur','EUR');
-  sheet('Ausgabe',`<form id="f"><div class="amt"><input id="am" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Betrag"><select id="cu" aria-label="Währung">${CUR.map(c=>`<option${c===last?' selected':''}>${c}</option>`).join('')}</select></div>
-   <div id="rb"><label for="ra">Kurs: 1 € sind</label><div class="g2"><input id="ra" inputmode="decimal" autocomplete="off"><button type="button" class="btn g" id="rg" style="margin:0">Kurs holen</button></div></div><p class="m" id="eu" style="margin:8px 0 0"></p>
-   <label for="no">Beschreibung</label><input id="no" autocomplete="off">
-   <label>Kategorie</label><div class="ch">${L.cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</div>
-   ${when()}<label for="tr">Reise</label><select id="tr"><option value="">Keine Reise</option>${L.trips.map(t=>`<option value="${esc(t.id)}">${esc(t.name)} ${esc(t.start.slice(0,4))}</option>`).join('')}</select>
-   <button class="btn">Eintragen</button></form>`,()=>{
-    const cu=$('#cu'),ra=$('#ra');let own=false;
-    const val=()=>{const a=num($('#am').value),r=cu.value==='EUR'?1:num(ra.value);return a>0&&r>0?Math.round(a/r*100)/100:NaN};
-    const paint=()=>{$('#rb').hidden=cu.value==='EUR';$('#eu').textContent=cu.value==='EUR'?'':val()>0?'Das sind '+eur(val())+'.':'Betrag und Kurs eintragen.'};
-    const setCur=()=>{ra.value=R[cu.value]?String(R[cu.value]).replace('.',','):'';paint()};
-    const trip=()=>{if(!own)$('#tr').value=tripAt(dayKey(atVal()))?.id||''};
-    cu.onchange=setCur;$('#am').oninput=paint;ra.oninput=paint;$('#at').onchange=trip;$('#tr').onchange=()=>{own=true};setCur();trip();
-    $('#rg').onclick=async()=>{const c=cu.value,b=$('#rg');b.disabled=true;b.textContent='Holt …';try{const r=await fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols='+c,{signal:AbortSignal.timeout(8000)}),j=await r.json();if(!(j.rates?.[c]>0))throw 0;R={...R,[c]:j.rates[c]};store('rates',R);if(cu.value===c)setCur()}catch(e){$('#eu').textContent='Kein Kurs bekommen (kein Netz oder Währung unbekannt). Trag ihn von Hand ein.'}b.disabled=false;b.textContent='Kurs holen'};
-    A('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;press('[data-c]',b)});
-    $('#f').onsubmit=e=>{e.preventDefault();const v=val();if(!(v>0)){$('#eu').textContent='Trag zuerst Betrag und Kurs ein.';$('#am').focus();return}if(!cat){$('#eu').textContent='Wähl noch eine Kategorie.';$('#eu').scrollIntoView({block:'center'});return}
+  let cat='',own=false,cur=load('cur','EUR');const cb=c=>`<button type="button" data-c="${esc(c.name)}" aria-pressed="false"><span class="o" style="background:${/^#[0-9a-f]{3,8}$/i.test(c.color)?c.color:'#8a8a8a'}">${c.svg?`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c.svg}</svg>`:esc(c.icon||c.name[0])}</span>${esc(c.name)}</button>`;
+  const all=L.looks?.length?L.looks:L.cats.map(name=>({name})),fr=(L.freq||[]).map(n=>all.find(c=>c.name===n)).filter(Boolean);
+  sheet('Ausgabe',`<form id="f"><div class="tp"><button type="button" class="pi" id="ab">Abbrechen</button><button class="pi">Speichern</button></div>
+   <div class="big"><span id="an"></span><small id="cs"></small><input id="am" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Betrag"></div>
+   <div id="rb"><label for="ra" style="margin:0">1 € =</label><input id="ra" inputmode="decimal" autocomplete="off"><button type="button" class="pi" id="rg">Kurs holen</button></div><p class="m" id="eu" role="status"></p>
+   <input id="no" class="li" placeholder="Beschreibung (optional)" aria-label="Beschreibung" autocomplete="off">
+   <div class="mr"><select id="cu" aria-label="Währung">${CUR.map(c=>`<option${c===cur?' selected':''}>${c}</option>`).join('')}</select><input id="at" type="datetime-local" aria-label="Datum" value="${atKey(new Date())}"><select id="tr" aria-label="Reise"><option value="">Keine Reise</option>${L.trips.map(t=>`<option value="${esc(t.id)}">${esc(t.name)} ${esc(t.start.slice(0,4))}</option>`).join('')}</select></div>
+   ${fr.length?`<h3>Häufige Ausgaben</h3><div class="cg">${fr.map(cb).join('')}</div>`:''}<h3>Ausgaben</h3><div class="cg">${all.map(cb).join('')}</div></form>`,()=>{
+    const cu=$('#cu'),ra=$('#ra'),am=$('#am'),dec=()=>NOCENT.includes(cu.value)?0:2,raw=()=>Number(am.value||0)/10**dec();
+    const val=()=>{const a=raw(),k=cu.value==='EUR'?1:num(ra.value);return a>0&&k>0?Math.round(a/k*100)/100:NaN};
+    const paint=()=>{const d=am.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,11);if(am.value!==d)am.value=d;$('#an').textContent='-'+raw().toLocaleString('de-DE',{minimumFractionDigits:dec(),maximumFractionDigits:dec()});$('#cs').textContent=cu.value==='EUR'?'€':cu.value;$('#rb').hidden=cu.value==='EUR';$('#eu').textContent=cu.value==='EUR'||!(val()>0)?'':'≈ '+eur(val())};
+    const setCur=()=>{ra.value=R[cu.value]?String(R[cu.value]).replace('.',','):'';paint()},trip=()=>{if(!own)$('#tr').value=tripAt(dayKey(atVal()))?.id||''};
+    cu.onchange=setCur;am.oninput=paint;ra.oninput=paint;$('#at').onchange=trip;$('#tr').onchange=()=>{own=true};setCur();trip();$('#ab').onclick=()=>$('#dlg').close();
+    $('#rg').onclick=async()=>{const c=cu.value,b=$('#rg');b.disabled=true;b.textContent='Holt …';let bad=false;try{const x=await fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols='+c,{signal:AbortSignal.timeout(8000)}),j=await x.json();if(!(j.rates?.[c]>0))throw 0;R={...R,[c]:j.rates[c]};store('rates',R)}catch(e){bad=true}if(!b.isConnected)return;if(!bad&&cu.value===c)setCur();if(bad)$('#eu').textContent='Kein Kurs bekommen. Trag ihn von Hand ein.';b.disabled=false;b.textContent='Kurs holen'};
+    A('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;A('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===cat))});
+    $('#f').onsubmit=e=>{e.preventDefault();const v=val(),say=t=>{$('#eu').textContent=t;$('#dlg').scrollTop=0};if(!(raw()>0)){say('Betrag eingeben.');am.focus();return}if(!(v>0)){say('Kurs eintragen.');ra.focus();return}if(!cat){say('Kategorie wählen.');return}
       const d=atVal(),c=cu.value,x={ts:+d,at:atKey(d),day:dayKey(d),amount:v,type:'expense',cat,note:$('#no').value.trim(),...(L.person?{person:L.person}:{}),oneOff:false,trip:$('#tr').value,source:'offline'};
-      if(c!=='EUR'){x.orig={amount:num($('#am').value),cur:c};R={...R,[c]:num(ra.value)};store('rates',R)}
+      if(c!=='EUR'){x.orig={amount:raw(),cur:c};R={...R,[c]:num(ra.value)};store('rates',R)}
       store('cur',c);put([['expenses',x]],eur(v)+' · '+cat)};
-    $('#am').focus()});
+    am.focus()},'mo');
 }
-function sFood(q=''){
-  sheet('Essen',`<input id="q" type="search" placeholder="Suchen" aria-label="Lebensmittel suchen" autocomplete="off" value="${esc(q)}"><div id="li" style="margin-top:8px"></div><button type="button" class="btn g" id="ot">Etwas anderes notieren</button>`,()=>{
-    const list=()=>{const s=$('#q').value.trim().toLowerCase(),hit=x=>!s||(x.name+' '+(x.brand||'')).toLowerCase().includes(s);
-      $('#li').innerHTML=[...L.combos.filter(hit).map(c=>`<button type="button" class="pick" data-co="${esc(c.id)}"><span><b>${esc(c.icon||'🍳')} ${esc(c.name)}</b><small>gespeicherte Mahlzeit</small></span><span>›</span></button>`),...L.foods.filter(hit).map(f=>`<button type="button" class="pick" data-fo="${esc(f.id)}"><span><b>${esc(f.icon||'🍽️')} ${esc(f.name)}</b><small>${f.brand?esc(f.brand)+' · ':''}${nf(f.kcal,0)} kcal / 100 ${f.unit==='ml'?'ml':'g'}</small></span><span>›</span></button>`)].join('')||'<p class="m">Nichts gefunden. Notiere es unten, die Werte kommen später dazu.</p>';
-      A('[data-fo]').forEach(b=>b.onclick=()=>sAmount(L.foods.find(f=>f.id===b.dataset.fo)));A('[data-co]').forEach(b=>b.onclick=()=>sCombo(L.combos.find(c=>c.id===b.dataset.co)))};
-    $('#q').oninput=list;list();$('#ot').onclick=()=>sOther($('#q').value.trim())});
+const usual=f=>f.last||(f.portions||[]).find(p=>/^M$|mittel$/.test(p.n)&&p.g>0)?.g||(f.portions||[]).find(p=>p.g>0)?.g||((f.fluid||f.pack<=150)&&f.pack)||100;
+const kcalOf=(f,a)=>Math.round((Number(f.kcal)||0)*a/100),unit=f=>f.unit==='ml'?'ml':'g';
+const cItems=c=>(c.items||[]).map(i=>({f:L.foods.find(f=>f.id===i.foodId)||L.hidden.find(f=>f.id===i.foodId),a:Number(i.amount)})).filter(x=>x.f&&x.a>0);
+/* U keeps one adding session: what the plus added (key -> group ids), meal, filters */
+function sFood(U){
+  U=U||{meal:mealAt(new Date()),q:'',type:'',sort:load('sort','recent'),add:{},top:0};
+  const op=(l,v)=>l.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${n}</option>`).join('');
+  sheet('',`<input id="q" class="se" type="search" aria-label="Lebensmittel suchen" autocomplete="off" value="${esc(U.q)}"><div class="dd"><select id="ty" aria-label="Art">${op([['','Alles'],['food','Lebensmittel'],['drink','Getränke'],['dish','Gerichte'],['combo','Mahlzeiten']],U.type)}</select><select id="so" aria-label="Sortierung">${op([['recent','Zuletzt'],['often','Häufig'],['fav','Favoriten'],['all','A–Z']],U.sort)}</select></div><button type="button" class="r" id="ot" style="width:100%"><span class="ic">📝</span><span class="nm" style="text-align:left"><b>Etwas anderes notieren</b><i>Werte kommen später in der App dazu</i></span></button><div id="li"></div><div class="ft"><button type="button" class="btn" id="fi"></button></div>`,()=>{
+    $('.st h2').outerHTML=`<select id="ml" aria-label="Mahlzeit">${op(MEALS,U.meal)}</select>`;
+    const all=[...L.combos.map(c=>({...c,cb:cItems(c),k:'c:'+c.id})).filter(c=>c.cb.length),...L.foods.map(f=>({...f,k:f.id}))],by=k=>all.find(x=>x.k===k),az=(a,b)=>a.name.localeCompare(b.name,'de');
+    const ph=()=>{$('#q').placeholder=U.meal==='s'?'Was hattest du zwischendurch?':'Was hattest du zum '+({f:'Frühstück',m:'Mittagessen',a:'Abendessen'})[U.meal]+'?'};ph();
+    const kc=x=>x.cb?x.cb.reduce((s,i)=>s+kcalOf(i.f,i.a),0):kcalOf(x,usual(x));
+    const paint=()=>{A('.pl').forEach(b=>{const on=!!U.add[b.dataset.p]?.length;b.classList.toggle('on',on);b.innerHTML=`<span>${on?CHECK:PLUS}</span>`;b.setAttribute('aria-label',b.dataset.n+(on?' wieder entfernen':' eintragen'))});const g=Object.values(U.add).flat(),k=E.filter(e=>g.includes(e.g)&&e.col==='meals').reduce((s,e)=>s+(e.data.kcal||0),0);$('#fi').textContent=g.length?`Fertig · ${g.length} eingetragen · ${nf(k,0)} kcal`:'Fertig'};
+    const row=x=>`<div class="r"><button type="button" class="n" data-f="${esc(x.k)}"><span class="ic">${esc(x.icon||'🍽️')}</span><span class="nm"><b>${esc(x.name)}${x.fav?' ★':''}</b><i>${x.cb?x.cb.map(i=>esc(i.f.name)).join(', '):(x.brand?esc(x.brand)+' · ':'')+nf(usual(x))+' '+unit(x)}</i></span><em>${nf(kc(x),0)} kcal</em></button><button type="button" class="pl" data-p="${esc(x.k)}" data-n="${esc(x.name)}"></button></div>`;
+    const list=()=>{U.q=$('#q').value;const s=U.q.trim().toLowerCase();let l=all,h;
+      if(s)h=l.filter(x=>(x.name+' '+(x.brand||'')+(x.cb||[]).map(i=>i.f.name).join(' ')).toLowerCase().includes(s)).sort((a,b)=>b.name.toLowerCase().startsWith(s)-a.name.toLowerCase().startsWith(s)||(b.uses||0)-(a.uses||0)||az(a,b)).map(row).join('');
+      else{if(U.type)l=l.filter(x=>U.type==='combo'?x.cb:x.cb?false:U.type==='dish'?x.dish:U.type==='drink'?x.fluid:!x.dish&&!x.fluid);if(U.sort==='fav')l=l.filter(x=>x.fav);
+        if(U.sort==='fav'||U.sort==='all')h=l.slice().sort(az).map(row).join('');
+        else{const us=l.filter(x=>x.uses).sort(U.sort==='often'?(a,b)=>b.uses-a.uses||b.lastTs-a.lastTs:(a,b)=>b.lastTs-a.lastTs),rest=l.filter(x=>!x.uses).sort(az);h=us.map(row).join('')+(rest.length?`<div class="h">Noch nie eingetragen</div>${rest.map(row).join('')}`:'')}}
+      $('#li').innerHTML=h||'<p class="m" style="margin-top:14px">Nichts gefunden.</p>';paint()};
+    $('#q').oninput=list;$('#ty').onchange=e=>{U.type=e.target.value;$('#q').value='';list()};$('#so').onchange=e=>{U.sort=e.target.value;store('sort',U.sort);$('#q').value='';list()};$('#ml').onchange=e=>{U.meal=e.target.value;ph()};
+    const back=(k,g)=>{if(k&&g)(U.add[k]=U.add[k]||[]).push(g);sFood(U)};
+    $('#li').onclick=e=>{const p=e.target.closest('[data-p]'),b=e.target.closest('[data-f]');
+      if(p){const k=p.dataset.p,x=by(k),a=U.add[k];if(a?.length)drop(a.pop());else{const d=new Date(),g=add(x.cb?x.cb.flatMap(i=>mealDocs(i.f,i.a,d,U.meal,{comboId:x.id,combo:x.name})):mealDocs(L.foods.find(f=>f.id===k),usual(x),d,U.meal));if(g)(U.add[k]=a||[]).push(g)}paint()}
+      else if(b){U.top=$('#dlg').scrollTop;const x=by(b.dataset.f);x.cb?sCombo(L.combos.find(c=>c.id===x.id),U,back):sAmount(L.foods.find(f=>f.id===x.k),U,back)}};
+    $('#ot').onclick=()=>sOther($('#q').value.trim(),U,back);$('#fi').onclick=()=>$('#dlg').close();list();$('#dlg').scrollTop=U.top},'in');
 }
-const mealSel=()=>`<label for="me">Mahlzeit</label><select id="me">${MEALS.map(([k,n])=>`<option value="${k}"${k===mealAt(new Date())?' selected':''}>${n}</option>`).join('')}</select>`;
-function sAmount(f){
-  const ps=(f.portions||[]).filter(p=>p.g>0),u=f.unit==='ml'?'ml':'g',a0=ps[0]?.g||f.pack||100;
-  sheet(f.name,`<form id="f"><label for="am">Menge in ${u}</label><input id="am" inputmode="decimal" autocomplete="off" value="${String(a0).replace('.',',')}">${ps.length?`<div class="ch">${ps.map(p=>`<button type="button" data-g="${p.g}">${esc(p.n)} ${nf(p.g)} ${u}</button>`).join('')}<button type="button" data-x="1">+ noch eins</button></div>`:''}<p class="m" id="kc" style="margin:10px 0 0"></p>${mealSel()}${when()}<button class="btn">Eintragen</button></form>`,()=>{
+const backBtn='<button type="button" class="btn g" id="zu">Zurück</button>',mealSel=v=>`<label for="me">Mahlzeit</label><select id="me">${MEALS.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${n}</option>`).join('')}</select>`;
+function sAmount(f,U,back){
+  const ps=(f.portions||[]).filter(p=>p.g>0),u=f.unit==='ml'?'ml':'g',a0=usual(f);
+  sheet(f.name,`<form id="f"><label for="am">Menge in ${u}</label><input id="am" inputmode="decimal" autocomplete="off" value="${String(a0).replace('.',',')}">${ps.length?`<div class="ch">${ps.map(p=>`<button type="button" data-g="${p.g}">${esc(p.n)} ${nf(p.g)} ${u}</button>`).join('')}<button type="button" data-x="1">+ noch eins</button></div>`:''}<p class="m" id="kc" style="margin:10px 0 0"></p>${mealSel(U.meal)}${when()}<button class="btn">Eintragen</button>${backBtn}</form>`,()=>{
     let g=a0;const paint=()=>{const a=num($('#am').value);$('#kc').textContent=a>0?nf(f.kcal*a/100,0)+' kcal · '+nf(f.p*a/100)+' g Protein':''};
     const set=a=>{$('#am').value=String(Math.round(a*10)/10).replace('.',',');paint()};
-    if(f.fluid)$('#me').value='s';$('#am').oninput=paint;paint();A('[data-g]').forEach(b=>b.onclick=()=>{g=Number(b.dataset.g);set(g)});if($('[data-x]'))$('[data-x]').onclick=()=>set((num($('#am').value)||0)+g);
-    $('#f').onsubmit=e=>{e.preventDefault();const a=num($('#am').value);if(!(a>0)){$('#am').focus();return}put(mealDocs(f,a,atVal(),$('#me').value),f.name+' · '+nf(a)+' '+u)}});
+    $('#zu').onclick=()=>back();$('#am').oninput=paint;paint();A('[data-g]').forEach(b=>b.onclick=()=>{g=Number(b.dataset.g);set(g)});if($('[data-x]'))$('[data-x]').onclick=()=>set((num($('#am').value)||0)+g);
+    $('#f').onsubmit=e=>{e.preventDefault();const a=num($('#am').value);if(!(a>0)){$('#am').focus();return}const g=add(mealDocs(f,a,atVal(),$('#me').value));U.meal=$('#me').value;back(f.id,g)}},'in');
 }
-function sCombo(c){
-  const its=(c.items||[]).map(i=>({f:L.foods.find(f=>f.id===i.foodId)||L.hidden.find(f=>f.id===i.foodId),a:Number(i.amount)})).filter(x=>x.f&&x.a>0);
-  sheet(c.name,`<form id="f">${its.map(x=>`<div class="row"><div><b>${esc(x.f.name)}</b></div><small>${nf(x.a)} ${x.f.unit==='ml'?'ml':'g'}</small></div>`).join('')}${mealSel()}${when()}<button class="btn"${its.length?'':' disabled'}>Eintragen</button></form>`,()=>{
-    $('#f').onsubmit=e=>{e.preventDefault();const d=atVal(),m=$('#me').value;put(its.flatMap(x=>mealDocs(x.f,x.a,d,m,{comboId:c.id,combo:c.name})),c.name)}});
+function sCombo(c,U,back){
+  const its=cItems(c);
+  sheet(c.name,`<form id="f">${its.map(x=>`<div class="row"><div><b>${esc(x.f.name)}</b></div><small>${nf(x.a)} ${x.f.unit==='ml'?'ml':'g'}</small></div>`).join('')}${mealSel(U.meal)}${when()}<button class="btn"${its.length?'':' disabled'}>Eintragen</button>${backBtn}</form>`,()=>{
+    $('#zu').onclick=()=>back();$('#f').onsubmit=e=>{e.preventDefault();const d=atVal(),m=$('#me').value;back('c:'+c.id,add(its.flatMap(x=>mealDocs(x.f,x.a,d,m,{comboId:c.id,combo:c.name}))))}},'in');
 }
-function sOther(name){
-  sheet('Etwas anderes',`<form id="f"><p class="m">Steht nachher als offen in der App, die Werte ergänzt du dort.</p><label for="na">Was war es?</label><input id="na" value="${esc(name)}" autocomplete="off"><label for="nt">Menge und Details</label><input id="nt" autocomplete="off" placeholder="große Portion, mit Reis">${mealSel()}${when()}<button class="btn">Notieren</button></form>`,()=>{
-    $('#f').onsubmit=e=>{e.preventDefault();const n=$('#na').value.trim();if(!n){$('#na').focus();return}const d=atVal();put([['meals',{ts:+d,at:atKey(d),day:foodDay(d),meal:$('#me').value,foodId:'',name:n,brand:'',icon:'',amount:0,unit:'g',...Object.fromEntries(NK.map(k=>[k,0])),fluid:false,open:true,note:$('#nt').value.trim(),source:'offline'}]],n+' notiert')}});
+function sOther(name,U,back){
+  sheet('Etwas anderes',`<form id="f"><p class="m">Steht nachher als offen in der App, die Werte ergänzt du dort.</p><label for="na">Was war es?</label><input id="na" value="${esc(name)}" autocomplete="off"><label for="nt">Menge und Details</label><input id="nt" autocomplete="off" placeholder="große Portion, mit Reis">${mealSel(U.meal)}${when()}<button class="btn">Notieren</button>${backBtn}</form>`,()=>{
+    $('#zu').onclick=()=>back();$('#f').onsubmit=e=>{e.preventDefault();const n=$('#na').value.trim();if(!n){$('#na').focus();return}const d=atVal();U.q='';back('o:'+nid(),add([['meals',{ts:+d,at:atKey(d),day:foodDay(d),meal:$('#me').value,foodId:'',name:n,brand:'',icon:'',amount:0,unit:'g',...Object.fromEntries(NK.map(k=>[k,0])),fluid:false,open:true,note:$('#nt').value.trim(),source:'offline'}]]))}},'in');
 }
 function sWater(){
-  sheet('Wasser',`<form id="f"><div class="ch">${[250,330,500,750,1000,1500].map(m=>`<button type="button" data-ml="${m}">${m} ml</button>`).join('')}</div><label for="am">Eigene Menge in ml</label><input id="am" inputmode="numeric" autocomplete="off">${when()}<button class="btn">Eintragen</button></form>`,()=>{
+  sheet('💧 Wasser',`<form id="f"><div class="wg">${[150,200,250,330,500,750].map(m=>`<button type="button" data-ml="${m}">${m}<span>ml</span></button>`).join('')}</div><label for="am">Eigene Menge in ml</label><input id="am" inputmode="numeric" autocomplete="off">${when()}<button class="btn">Eintragen</button></form>`,()=>{
     const go=ml=>{const d=atVal();put([['water',{ts:+d,at:atKey(d),day:foodDay(d),ml}]],nf(ml,0)+' ml Wasser')};
     A('[data-ml]').forEach(b=>b.onclick=()=>go(Number(b.dataset.ml)));
     $('#f').onsubmit=e=>{e.preventDefault();const m=Math.round(num($('#am').value));if(m>0&&m<=5000)go(m);else $('#am').focus()}});
 }
 function sCaf(){
-  sheet('Koffein',`<form id="f">${when()}<label>Getränk antippen</label>${L.drinks.map(d=>`<button type="button" class="pick" data-d="${esc(d.id)}"><span><b>${esc(d.name)}</b><small>${nf(d.mg,0)} mg${d.ml?' · '+nf(d.ml,0)+' ml':''}</small></span><span>+</span></button>`).join('')}<div class="g2"><div><label for="na">Anderes</label><input id="na" autocomplete="off"></div><div><label for="mg">mg</label><input id="mg" inputmode="numeric" autocomplete="off"></div></div><button class="btn">Anderes eintragen</button></form>`,()=>{
+  sheet('☕ Koffein',`<form id="f">${when()}<label>Getränk antippen</label>${L.drinks.map(d=>`<button type="button" class="pick" data-d="${esc(d.id)}"><span><b>${esc(d.name)}</b><small>${nf(d.mg,0)} mg${d.ml?' · '+nf(d.ml,0)+' ml':''}</small></span><span>+</span></button>`).join('')}<div class="g2"><div><label for="na">Anderes</label><input id="na" autocomplete="off"></div><div><label for="mg">mg</label><input id="mg" inputmode="numeric" autocomplete="off"></div></div><button class="btn">Anderes eintragen</button></form>`,()=>{
     const plain=(name,mg,id)=>{const d=atVal();put([['caffeine',{ts:+d,at:atKey(d),day:dayKey(d),mg,drink:name,drinkId:id,note:'',source:'offline'}]],name+' · '+nf(mg,0)+' mg')};
     A('[data-d]').forEach(b=>b.onclick=()=>{const x=L.drinks.find(i=>i.id===b.dataset.d),f=x.foodId&&[...L.foods,...L.hidden].find(i=>i.id===x.foodId);if(f)put(mealDocs(f,Number(x.ml)||f.pack||250,atVal(),'s',{},x),x.name+' · '+nf(x.mg,0)+' mg');else plain(x.name,Number(x.mg),x.id)});
     $('#f').onsubmit=e=>{e.preventDefault();const mg=Math.round(num($('#mg').value));if(!(mg>0)){$('#mg').focus();return}plain($('#na').value.trim()||'Andere',mg,'')}});
 }
 function sCount(){
-  sheet('Zähler',L.counters.map(c=>`<button type="button" class="pick" data-z="${esc(c.id)}"><span><b>${esc(c.icon||'🔢')} ${esc(c.name)}</b></span><span>›</span></button>`).join('')||'<p class="m">Keine Zähler im Backup.</p>',()=>{
+  const NO='Ohne Kategorie',zc=L.zcats||[],col=k=>{const c=zc.find(x=>x.name===k)?.color;return /^#[0-9a-f]{3,8}$/i.test(c)?c:'#6f8fd8'},rk=k=>{const i=zc.findIndex(x=>x.name===k);return k===NO?999:i<0?99:i},grp=(l,f)=>{const m=new Map();for(const c of l){const k=f(c);if(!m.has(k))m.set(k,[]);m.get(k).push(c)}return[...m]};
+  sheet('Zähler',grp(L.counters,c=>c.category||NO).sort((a,b)=>rk(a[0])-rk(b[0])||a[0].localeCompare(b[0],'de')).map(([k,l])=>`<div style="--c:${col(k)}"><div class="kt">${esc(k)}</div>${grp(l,c=>c.sub||'').map(([s,x])=>(s?`<div class="h" style="margin-top:8px">${esc(s)}</div>`:'')+x.map(c=>`<button type="button" class="zr" data-z="${esc(c.id)}"><span>${esc(c.icon||'🔢')}</span>${esc(c.name)}</button>`).join('')).join('')}</div>`).join('')||'<p class="m">Keine Zähler im Backup.</p>',()=>{
     A('[data-z]').forEach(b=>b.onclick=()=>{const c=L.counters.find(x=>x.id===b.dataset.z);sheet(c.name,`<form id="f">${when()}<label for="no">Notiz</label><input id="no" autocomplete="off"><button class="btn">Eintragen</button></form>`,()=>{
       $('#f').onsubmit=e=>{e.preventDefault();const d=atVal();put([['counterEvents',{counterId:c.id,counter:c.name,ts:+d,at:atKey(d),day:dayKey(d),note:$('#no').value.trim(),source:'offline'}]],c.name+' eingetragen')}})})});
 }
 
 /* ---------- lists from the app backup ---------- */
+/* icons come as svg shapes from the backup file: only plain shapes and numbers get through */
+function cleanSvg(t){const d=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+String(t||'')+'</svg>','image/svg+xml'),el=d.documentElement;if(!t||d.querySelector('parsererror'))return'';
+  for(const n of[...el.querySelectorAll('*')]){if(!['path','circle','rect','g'].includes(n.localName))return'';for(const a of n.attributes)if(!['d','cx','cy','r','rx','ry','x','y','width','height','transform'].includes(a.name))return''}return el.innerHTML}
 async function readLists(file){
   let j;try{j=JSON.parse(await file.text())}catch(e){}
   if(!j||!j.exported||j.source==='offline'||!Array.isArray(j.counters)||!Array.isArray(j.foods)){alert('Das ist kein Backup aus der App. Exportiere dort unter Mehr → Export „JSON (alles)“.');return}
-  const arr=k=>Array.isArray(j[k])?j[k].filter(x=>x&&typeof x.id==='string'):[],cnt={},use={},ex=arr('expenses').filter(e=>(e.type||'expense')==='expense');
-  for(const e of ex)if(e.cat)cnt[e.cat]=(cnt[e.cat]||0)+1;for(const m of arr('meals'))if(m.foodId)use[m.foodId]=(use[m.foodId]||0)+1;
-  const slim=f=>({id:f.id,name:f.name,brand:f.brand,icon:f.icon,unit:f.unit,pack:f.pack,fluid:f.fluid,caffeine:f.caffeine,portions:f.portions,...Object.fromEntries(NK.map(k=>[k,f[k]]))});
+  const arr=k=>Array.isArray(j[k])?j[k].filter(x=>x&&typeof x.id==='string'):[],cnt={},use={},lt={},la={},ex=arr('expenses').filter(e=>(e.type||'expense')==='expense');
+  for(const e of ex)if(e.cat)cnt[e.cat]=(cnt[e.cat]||0)+1;for(const m of arr('meals').filter(m=>!m.plan).sort((a,b)=>a.ts-b.ts)){if(m.foodId){use[m.foodId]=(use[m.foodId]||0)+1;lt[m.foodId]=m.ts;if(m.amount>0)la[m.foodId]=m.amount}if(m.comboId&&lt['c:'+m.comboId]!==m.ts){const k='c:'+m.comboId;use[k]=(use[k]||0)+1;lt[k]=m.ts}}
+  const from=dayKey(new Date(Date.now()-90*24*H)),rec={};for(const e of ex)if(e.cat&&e.day>=from)rec[e.cat]=(rec[e.cat]||0)+1;
+  const slim=f=>({id:f.id,name:f.name,brand:f.brand,icon:f.icon,unit:f.unit,pack:f.pack,fluid:f.fluid,caffeine:f.caffeine,portions:f.portions,fav:f.fav,dish:f.dish,uses:use[f.id]||0,lastTs:lt[f.id]||0,last:la[f.id]||0,...Object.fromEntries(NK.map(k=>[k,f[k]]))});
   const foods=arr('foods').sort((a,b)=>(use[b.id]||0)-(use[a.id]||0)||a.name.localeCompare(b.name));
-  const n={at:String(j.exported),foods:foods.filter(f=>!f.hidden).map(slim),hidden:foods.filter(f=>f.hidden).map(slim),combos:arr('combos').map(c=>({id:c.id,name:c.name,icon:c.icon,items:c.items})),
-    drinks:arr('drinks').sort((a,b)=>!!a.hidden-!!b.hidden||(a.order||0)-(b.order||0)).map(({id,name,mg,ml,foodId})=>({id,name,mg,ml,foodId})),counters:arr('counters').filter(c=>!c.archived).sort((a,b)=>a.name.localeCompare(b.name)).map(({id,name,icon})=>({id,name,icon})),
+  const n={at:String(j.exported),foods:foods.filter(f=>!f.hidden).map(slim),hidden:foods.filter(f=>f.hidden).map(slim),combos:arr('combos').map(c=>({id:c.id,name:c.name,icon:c.icon,items:c.items,fav:c.fav,uses:use['c:'+c.id]||.5,lastTs:lt['c:'+c.id]||c.ts||1})),
+    drinks:arr('drinks').sort((a,b)=>!!a.hidden-!!b.hidden||(a.order||0)-(b.order||0)).map(({id,name,mg,ml,foodId})=>({id,name,mg,ml,foodId})),counters:arr('counters').filter(c=>!c.archived).sort((a,b)=>a.name.localeCompare(b.name)).map(({id,name,icon,category,sub})=>({id,name,icon,category:(category||'').trim(),sub:(sub||'').trim()})),
+    looks:(Array.isArray(j.looks?.x)?j.looks.x:[]).filter(c=>c?.name).map(c=>({name:String(c.name),icon:c.icon,color:String(c.color),svg:cleanSvg(c.svg)})),zcats:(Array.isArray(j.looks?.z)?j.looks.z:[]).filter(c=>c?.name).map(c=>({name:String(c.name),color:String(c.color)})),freq:Object.keys(rec).sort((a,b)=>rec[b]-rec[a]).slice(0,6),
     cats:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]),trips:arr('trips').filter(t=>t.start&&t.end).sort((a,b)=>b.start.localeCompare(a.start)).map(({id,name,start,end})=>({id,name,start,end})),person:ex.sort((a,b)=>b.ts-a.ts)[0]?.person||''};
   if(store('lists',n)){L=n;draw();toast('Listen geladen.')}
 }
@@ -210,7 +261,7 @@ const groups=()=>{const m=new Map();for(const e of E){if(!m.has(e.g))m.set(e.g,[
 function draw(){
   const gs=groups(),n=gs.length,out=X&&new Set(X.ids),sent=out?gs.filter(g=>g.every(e=>out.has(e.id))).length:0;
   $('#sub').textContent=!L?'Einmal einrichten, dann geht alles ohne Netz.':n?n+(n===1?' Eintrag':' Einträge')+' auf diesem Handy':'Alles leer, bereit zum Eintragen.';
-  const lists=`<div class="card"><h2>${L?'Listen aus der App':'Einrichten'}</h2>${L?`<p class="m">Stand ${esc(dl(L.at.slice(0,10)))} ${esc(L.at.slice(11,16))}: ${L.foods.length} Lebensmittel, ${L.drinks.length} Getränke, ${L.counters.length} Zähler, ${L.trips.length} Reisen.</p>`:`<ol class="m"><li>In Safari auf Teilen tippen, dann „Zum Home-Bildschirm“, und die Seite von dort öffnen.</li><li>In der App unter Mehr → Export „JSON (alles)“ speichern.</li><li>Die Datei hier auswählen. Sie bleibt auf deinem Handy.</li></ol>`}<button type="button" class="btn${L?' g':''}" id="ls">${L?'Neueres Backup laden':'Backup auswählen'}</button><input type="file" id="lf" accept=".json,application/json" hidden></div>`;
+  const lists=`<div class="card"><h2>${L?'Listen aus der App':'Einrichten'}</h2>${L?`<p class="m">Stand ${esc(dl(L.at.slice(0,10)))} ${esc(L.at.slice(11,16))}: ${L.foods.length} Lebensmittel, ${L.drinks.length} Getränke, ${L.counters.length} Zähler, ${L.trips.length} Reisen.${L.looks?.length?'':' <b class="w">Für Symbole und Kategorien wie in der App lade ein neues Backup.</b>'}</p>`:`<ol class="m"><li>In Safari auf Teilen tippen, dann „Zum Home-Bildschirm“, und die Seite von dort öffnen.</li><li>In der App unter Mehr → Export „JSON (alles)“ speichern.</li><li>Die Datei hier auswählen. Sie bleibt auf deinem Handy.</li></ol>`}<button type="button" class="btn${L?' g':''}" id="ls">${L?'Neueres Backup laden':'Backup auswählen'}</button><input type="file" id="lf" accept=".json,application/json" hidden></div>`;
   let day='';const rows=gs.slice().sort((a,b)=>b[0].data.ts-a[0].data.ts).map(g=>{const m=g.filter(e=>!e.data.mealId),h=m[0]||g[0],d=h.data,[ic,t,s]=lineOf(h),c=d.combo,k=dayKey(new Date(d.ts)),hd=k!==day?`<div class="day">${dl(k)}</div>`:'';day=k;
     return hd+`<div class="row"><span>${esc(ic)}</span><div><b>${esc(c||t)}</b><small>${hm(new Date(d.ts))} · ${esc(c?nf(m.reduce((x,e)=>x+(e.data.kcal||0),0),0)+' kcal':s)}${out&&g.every(e=>out.has(e.id))?' · exportiert':''}</small></div><button type="button" class="x" data-del="${esc(h.g)}" aria-label="Löschen">✕</button></div>`}).join('');
   $('#main').innerHTML=(L?`<div class="go"><button type="button" data-s="x"><span>💶</span>Ausgabe</button><button type="button" data-s="f"><span>🍽️</span>Essen</button><button type="button" data-s="w"><span>💧</span>Wasser</button><button type="button" data-s="k"><span>☕</span>Koffein</button><button type="button" data-s="z"><span>🔢</span>Zähler</button></div>`:lists)
