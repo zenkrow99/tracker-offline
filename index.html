@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Offline">
-<meta name="theme-color" content="#0f5f49">
+<meta name="theme-color" content="#11614b">
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format('woff2');font-weight:500 800;font-display:swap}
 @font-face{font-family:Inter;src:url(inter.woff2) format('woff2');font-weight:400 600;font-display:swap}
@@ -23,7 +23,9 @@ button,input,select{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 h1,h2{font-family:Archivo,Inter,sans-serif;line-height:1.1}
-header{background:linear-gradient(var(--band),var(--band) 40%,var(--bg));background:linear-gradient(var(--band),color-mix(in srgb,var(--band) 80%,#000));color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 18px}
+/* recent iOS softens whatever lies right below its status bar: a solid strip on top, and the title starts well below it */
+header{background:linear-gradient(var(--band) 60px,color-mix(in srgb,var(--band) 80%,#000));color:#fff;padding:calc(34px + env(safe-area-inset-top)) 16px 18px}
+header::before{content:'';position:fixed;inset:0 0 auto;height:calc(10px + env(safe-area-inset-top));background:var(--band);z-index:5}
 h1{margin:0;font-size:30px;font-weight:800}
 header p{margin:4px 0 0;color:#cfe6dd;font-size:14px}
 main{max-width:640px;margin:0 auto;padding:14px 14px 0}
