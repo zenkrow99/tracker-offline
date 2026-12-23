@@ -23,11 +23,11 @@ button,input,select{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 h1,h2{font-family:Archivo,Inter,sans-serif;line-height:1.1}
-/* recent iOS softens whatever lies right below its status bar: a solid strip on top, and the title starts well below it */
-header{background:linear-gradient(var(--band) 60px,color-mix(in srgb,var(--band) 80%,#000));color:#fff;padding:calc(34px + env(safe-area-inset-top)) 16px 18px}
-header::before{content:'';position:fixed;inset:0 0 auto;height:calc(10px + env(safe-area-inset-top));background:var(--band);z-index:5}
-h1{margin:0;font-size:30px;font-weight:800}
-header p{margin:4px 0 0;color:#cfe6dd;font-size:14px}
+/* iOS 26 and later blur the top of every home screen app unless a full-width, opaque, fixed or sticky bar sits there (it needs more than 10px
+   of height and a plain background-color, no gradient; see github.com/rexdotsh/ios-pwa-top-blur). So the header stays put. No status-bar-style tag. */
+header{position:sticky;top:0;z-index:5;background-color:var(--band);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+h1{margin:0;font-size:26px;font-weight:800}
+header p{margin:2px 0 0;color:#cfe6dd;font-size:14px}
 main{max-width:640px;margin:0 auto;padding:14px 14px 0}
 .card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px}
 .card h2{font-size:16px;margin:0 0 8px}
