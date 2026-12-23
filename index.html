@@ -18,14 +18,16 @@
 :root{color-scheme:light dark;--bg:light-dark(#f3f4f5,#0b0c0d);--card:light-dark(#fff,#1b1d1f);--ink:light-dark(#111416,#f2f3f4);--mute:light-dark(#687077,#8b9096);--line:light-dark(#e2e5e8,#2a2d30);--acc:light-dark(#0b7d5a,#66f0ba);--on:light-dark(#fff,#04201d);--soft:light-dark(#eef0f2,#26292c);--warn:light-dark(#b4461a,#ff9b6b);--band:#11614b;--ewa:light-dark(#14789d,#59c7f0);--wbg:light-dark(#dcf1fa,#183240);--ecf:light-dark(#a05f22,#d79a5c)}
 *{box-sizing:border-box;min-width:0}
 html,body{overscroll-behavior:none}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,sans-serif;padding:calc(78px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom))}
+.ver{margin:18px 0 0;text-align:center;font-size:13px;color:var(--mute)}
 button,input,select{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 h1,h2{font-family:Archivo,Inter,sans-serif;line-height:1.1}
 /* iOS 26 and later blur the top of every home screen app unless a full-width, opaque, fixed or sticky bar sits there (it needs more than 10px
    of height and a plain background-color, no gradient; see github.com/rexdotsh/ios-pwa-top-blur). So the header stays put. No status-bar-style tag. */
-header{position:sticky;top:0;z-index:5;background-color:var(--band);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+header{position:fixed;top:0;left:0;right:0;z-index:5;height:calc(78px + env(safe-area-inset-top));overflow:hidden;background-color:var(--band);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 0}
+header p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 h1{margin:0;font-size:26px;font-weight:800}
 header p{margin:2px 0 0;color:#cfe6dd;font-size:14px}
 main{max-width:640px;margin:0 auto;padding:14px 14px 0}
@@ -83,6 +85,7 @@ ol{margin:0;padding-left:20px}li{margin:6px 0}
 <body>
 <header><h1>Tracker offline</h1><p id="sub"></p></header>
 <main id="main"></main>
+<p class="ver">Version 7</p>
 <dialog id="dlg"><div class="sh" id="sh"></div></dialog>
 <div id="t" role="status" hidden><span></span><button type="button">Rückgängig</button></div>
 <script>
@@ -280,7 +283,9 @@ $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()
 /* two open copies must not overwrite each other */
 addEventListener('storage',()=>{E=load('entries',[]);L=load('lists',null);X=load('exported',null);R=load('rates',{});draw()});
 draw();navigator.storage?.persist?.().catch(()=>{});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* a new version takes over by itself: reload once, but never under an open window */
+if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;let done=false;const go=()=>{if(done||!had)return;if($('#dlg').open){$('#dlg').addEventListener('close',go,{once:true});return}done=true;location.reload()};
+  navigator.serviceWorker.addEventListener('controllerchange',go);navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})}
 </script>
 </body>
 </html>
